@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Cloud OCR Solver",
+  "version": "4.0",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.ocr.space/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
